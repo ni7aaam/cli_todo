@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+</head>
+<body>
+    <h2>Edit Task</h2>
+    <form method="post">
+        <label>Task:</label>
+        <input type="text" name="task" value="{{ task['task'] }}" required><br><br>
+
+        <label>Deadline:</label>
+        <input type="date" name="deadline" value="{{ task['deadline'] }}"><br><br>
+
+        <label>Status:</label>
+        <select name="status">
+            <option value="pending" {% if task['status']=='pending' %}selected{% endif %}>Pending</option>
+            <option value="done" {% if task['status']=='done' %}selected{% endif %}>Done</option>
+        </select><br><br>
+
+        <button type="submit">Save</button>
+        <a href="/">Cancel</a>
+    </form>
+</body>
+</html>

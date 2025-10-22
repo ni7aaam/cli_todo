@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>My To-Do List</h1>
+
+    <form action="/add" method="post">
+        <input type="text" name="task" placeholder="New task">
+        <input type="date" name="deadline" placeholder="dd-mm-yyyy">
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+        <li>
+            {{ task['task'] }}
+            {% if task['deadline'] %}
+                (Due: {{ task['deadline'] }})
+            {% endif %}
+            
+            {% if task['status'] == 'done' %}
+                <span style="color: lightgreen;">✅ Done</span>
+                [ <a href="/pending/{{ task['id'] }}">Mark Pending</a> ]
+            {% else %}
+                <span style="color: orange;">⏳ Pending</span>
+                [ <a href="/done/{{ task['id'] }}">Mark Done</a> ]
+            {% endif %}
+
+            [ <a href="/edit/{{ task['id'] }}">Edit</a> ]
+            [ <a href="/delete/{{ task['id'] }}">Delete</a> ]
+        </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

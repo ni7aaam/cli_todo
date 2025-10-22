@@ -1,0 +1,21 @@
+﻿__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.venv/
+
+# Databases
+*.db
+instance/
+*.sqlite3
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+
+# Environment
+.env
+.env.*
